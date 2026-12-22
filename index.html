@@ -251,38 +251,6 @@
                 <button id="fakeRunBtn" onclick="dodgeWarningBtn()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 text-sm font-medium transition-all duration-200 cursor-pointer">
                     ยังไม่พร้อม กลัวร้องไห้
                 </button>
-                // ข้อความแซวเมื่อกดปุ่มหลอก "ยังไม่พร้อม"
-        const fakeWarningMessages = [
-            "ไม่ทันแล้วมึง เตรียมใจมาตั้งนาน กดปุ่มสีส้มเถอะ! 😆",
-            "หนีไม่รอดหรอก กูตั้งใจทำมาให้มึงอ่านนะ 🤍",
-            "ฮั่นแน่ กดปุ่มนี้ไม่ไปหรอก ต้องกดปุ่มพร้อมแล้วเท่านั้น! ✨"
-        ];
-        let fakeClickCount = 0;
-
-        // ฟังก์ชันปุ่มหลอก (กดแล้วขยับหนี + ขึ้นข้อความแซว)
-        function dodgeWarningBtn() {
-            const btn = document.getElementById('fakeRunBtn');
-            const hint = document.getElementById('warningHint');
-            if (hint) {
-                hint.textContent = fakeWarningMessages[fakeClickCount % fakeWarningMessages.length];
-            }
-            fakeClickCount++;
-            if (btn) {
-                const moveX = (Math.random() - 0.5) * 90;
-                const moveY = (Math.random() - 0.5) * 40;
-                btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
-            }
-        }
-
-        // ฟังก์ชันผ่านหน้าคำเตือนไปยังหน้าซองจดหมาย
-        function passWarning() {
-            const warning = document.getElementById('warningScreen');
-            if (!warning) return;
-            warning.style.opacity = '0';
-            setTimeout(() => {
-                warning.classList.add('hidden');
-            }, 500);
-        }
             </div>
         </div>
     </div>
@@ -711,6 +679,39 @@
             typeNextChar();
         }
 
+        // ข้อความแซวเมื่อกดปุ่มหลอก "ยังไม่พร้อม"
+        const fakeWarningMessages = [
+            "ไม่ทันแล้วมึง เตรียมใจมาตั้งนาน กดปุ่มสีส้มเถอะ! 😆",
+            "หนีไม่รอดหรอก กูตั้งใจทำมาให้มึงอ่านนะ 🤍",
+            "ฮั่นแน่ กดปุ่มนี้ไม่ไปหรอก ต้องกดปุ่มพร้อมแล้วเท่านั้น! ✨"
+        ];
+        let fakeClickCount = 0;
+
+        // ฟังก์ชันปุ่มหลอก (กดแล้วขยับหนี + ขึ้นข้อความแซว)
+        function dodgeWarningBtn() {
+            const btn = document.getElementById('fakeRunBtn');
+            const hint = document.getElementById('warningHint');
+            if (hint) {
+                hint.textContent = fakeWarningMessages[fakeClickCount % fakeWarningMessages.length];
+            }
+            fakeClickCount++;
+            if (btn) {
+                const moveX = (Math.random() - 0.5) * 90;
+                const moveY = (Math.random() - 0.5) * 40;
+                btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+        }
+
+        // ฟังก์ชันผ่านหน้าคำเตือนไปยังหน้าซองจดหมาย
+        function passWarning() {
+            const warning = document.getElementById('warningScreen');
+            if (!warning) return;
+            warning.style.opacity = '0';
+            setTimeout(() => {
+                warning.classList.add('hidden');
+            }, 500);
+        }
+        
         // ฟังก์ชันเปิดการ์ดจากหน้าแรก
         function openCard() {
             const cover = document.getElementById('coverScreen');
