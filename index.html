@@ -231,6 +231,30 @@
         <span id="musicLabel">เปิดเพลงอยู่</span>
     </button>
 
+      <!-- หน้าคำเตือนหลอกก่อนเข้าหน้าซองจดหมาย (Warning Screen) -->
+    <div id="warningScreen" class="fixed inset-0 z-[60] flex flex-col items-center justify-center p-6 bg-gradient-to-br from-rose-50 via-amber-50 to-sky-50 transition-opacity duration-500">
+        <div class="bg-white/90 backdrop-blur-md border-2 border-rose-200 rounded-3xl p-7 sm:p-9 max-w-md w-full text-center shadow-2xl space-y-5 animate-fade-up">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-4xl shadow-inner">
+                ⚠️
+            </div>
+            <div class="space-y-2">
+                <h2 class="font-handwriting text-2xl sm:text-3xl font-bold text-rose-500">คำเตือนก่อนเข้าเว็บ!</h2>
+                <p class="font-handwriting text-base sm:text-lg text-stone-700 leading-relaxed">
+                    เว็บนี้มีระดับความซึ้งเกินมาตรฐาน<br>โปรดเตรียมใจ (และทิชชู่) ให้พร้อมก่อนเข้าอ่านจดหมายนะ 🧻
+                </p>
+            </div>
+            <p id="warningHint" class="text-xs text-rose-400 min-h-[18px] transition-all"></p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <button onclick="passWarning()" class="w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-r from-rose-400 to-orange-400 text-white font-semibold shadow-lg shadow-rose-200/80 hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    เตรียมใจพร้อมแล้ว เข้าเลย 🤍
+                </button>
+                <button id="fakeRunBtn" onclick="dodgeWarningBtn()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 text-sm font-medium transition-all duration-200 cursor-pointer">
+                    ยังไม่พร้อม กลัวร้องไห้
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- หน้าแรก: ซองจดหมายปิดผนึก (Cover Screen) -->
     <div id="coverScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 transition-opacity duration-700 overflow-hidden">
         <!-- ของตกแต่งพื้นหลังเบาๆ -->
